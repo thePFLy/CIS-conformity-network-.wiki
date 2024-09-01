@@ -27,35 +27,43 @@ exemple:
 }
 ```
 ### Valeurs Variables Précises
-Ces valeurs sont totalement variables, ce qui signifie qu'elles peuvent prendre n'importe quelle valeur en fonction du contexte d'utilisation, comme un nom d'utilisateur ou une adresse IP.
-Elles sont représentées par des chevrons (< >).
-Exemple : <username>, <ip_address>.
+Ces valeurs sont totalement variables, ce qui signifie qu'elles peuvent prendre n'importe quelle valeur en fonction du contexte d'utilisation, comme un nom d'utilisateur ou une adresse IP.  
+Elles sont représentées par des chevrons (< >).  
+Exemple : `<username>, <ip_address>.`  
+```
 {
   "set_command": "username <username> privilege 1"
 }
+```
 
 ### Valeurs Variables Prédéfinies
-Ces valeurs ne peuvent pas être complètement aléatoires; elles doivent correspondre à un ensemble spécifique de valeurs prédéfinies. Par exemple, le nom d'une interface réseau qui doit être choisi parmi une liste d'interfaces disponibles.
+Ces valeurs ne peuvent pas être complètement aléatoires; elles doivent correspondre à un ensemble spécifique de valeurs prédéfinies. Par exemple, le nom d'une interface réseau qui doit être choisi parmi une liste d'interfaces disponibles.  
 
-Elles sont représentées par des accolades ({ }).
-Exemple : {interface_name}, {vty_acl_number}.
+Elles sont représentées par des accolades ({ }).  
+Exemple : `{interface_name}, {vty_acl_number}.`  
+```
 {
   "set_command": "interface {interface_name}\nshutdown"
 }
+```
 
 ### Choix de Valeur parmi Plusieurs Options
-Dans certains cas, le PDF CIS peut proposer plusieurs options valides pour une configuration. Vous devez représenter ce choix dans le JSON pour indiquer que l'utilisateur peut sélectionner parmi plusieurs valeurs.
+Dans certains cas, le PDF CIS peut proposer plusieurs options valides pour une configuration. Vous devez représenter ce choix dans le JSON pour indiquer que l'utilisateur peut sélectionner parmi plusieurs valeurs.  
 
-Utilisez le symbole | pour séparer les options possibles.
-Exemple : {method1 | method2}, {default | aaa_list_name}.
+Utilisez le symbole | pour séparer les options possibles.  
+Exemple : `{method1 | method2}, {default | aaa_list_name}.`  
+```
 {
   "set_command": "aaa authentication login {default | aaa_list_name} local"
 }
+```
 
 ### Gestion des Crochets []
-Les crochets [] dans les commandes du PDF CIS indiquent généralement des éléments optionnels ou une plage de valeurs possibles.
-Les crochets [] sont conservés pour indiquer que la partie de la commande est optionnelle ou qu'elle peut être remplie selon les besoins.
-Exemple : {line-number} [ending-line-number] indique que l'utilisateur peut spécifier un numéro de ligne ou une plage de lignes.
+Les crochets [] dans les commandes du PDF CIS indiquent généralement des éléments optionnels ou une plage de valeurs possibles.  
+Les crochets [] sont conservés pour indiquer que la partie de la commande est optionnelle ou qu'elle peut être remplie selon les besoins.  
+Exemple : `{line-number} [ending-line-number]` indique que l'utilisateur peut spécifier un numéro de ligne ou une plage de lignes.  
+```
 {
   "set_command": "line vty {line-number} [ending-line-number]\nlogin authentication {default | aaa_list_name}\nexit"
 }
+```
