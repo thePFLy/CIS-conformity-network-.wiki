@@ -152,5 +152,7 @@ Pour des raisons de sécurité, il est préférable de ne pas stocker les mots d
 1. Activer l'authentification a double facteur dans les mails et générer un mot de passe d'application
 Une fois la validation en deux étapes activée, vous ne pourrez plus utiliser votre mot de passe habituel pour accéder à votre compte depuis certaines applications, comme les scripts ou les services tiers. Vous devez donc générer un mot de passe d'application.  
 2. Copier ce mot de passe d'application et l'expéditeur du mail (vous) dans le fichier `ressources/setup_keyring.py`:  
+```
 set_password('email_service', 'email_user', 'VOTRE MAIL')
 set_password('email_service', 'email_pass', 'MOT DE PASSE D'APPLICATION GÉNÉRÉ')
+```
