@@ -94,8 +94,26 @@ ansible_become_method=enable
 ansible_become_pass=mot de passe enable
 ```
 ## Lancement et options
+lancer le programme avec en commande `--help` ou `-h` pour voir les options disponibles.  
+Les options sont:  
+-d, --daemon :  
+Description : Exécuter le service en arrière-plan.  
+Usage : Cette option permet de lancer le script en mode "daemon", c'est-à-dire qu'il sera exécuté en arrière-plan de manière continue. Ce mode est souvent utilisé avec des outils de gestion de tâches comme crontab pour automatiser l'exécution à intervalles réguliers. Le script continue de fonctionner en arrière-plan, surveillant ou exécutant des tâches spécifiques sans intervention manuelle.  
 
-## Automatisation
+-n, --now :  
+Description : Lancer le script immédiatement.  
+Usage : Utilisez cette option pour exécuter immédiatement les tâches définies par le script. Lorsque cette option est activée, le script s'exécute immédiatement sans attendre. De plus, si demandé, cette option permet d'ignorer les valeurs par défaut et d'utiliser les valeurs spécifiées ou calculées au moment de l'exécution.  
+
+-sv, --set-value :  
+Description : Sauvegarder les valeurs par défaut.  
+Usage : Cette option est utilisée pour enregistrer ou sauvegarder les valeurs par défaut dans une configuration persistante. Cela peut être utile pour définir des configurations standard qui seront utilisées lors des exécutions futures du script, en évitant de devoir les redéfinir à chaque fois.  
+
+-ar, --auto-resolve :  
+Description : AutoResolve sans demande de confirmation.  
+Usage : Lorsque cette option est activée, le script résout automatiquement les problèmes ou applique les configurations nécessaires sans demander de confirmation à l'utilisateur. C'est pratique pour les exécutions automatisées où une intervention humaine n'est pas possible ou souhaitée, par exemple, dans un environnement de production où les configurations doivent être appliquées sans délai.  
+
+
+## Automatisation  
 Dans le fichier `ressources/default_values/hosts.json`, les points à tester automatiquement avec le service `--daemon` doivent être présenté sous cette forme:
 ```
 {
