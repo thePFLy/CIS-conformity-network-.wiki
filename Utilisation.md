@@ -1,8 +1,12 @@
 # Setup de CIS conformity Network
 ## Installation
-
+Un bash d'installation est disponible, afin d'installer les requirements et packages nécessaire.  
+Pour cela:  
+Lancer la commande `sudo bash install.sh`  
+Celle ci prendra en compte les requirements du fichier `requirements.txt` et mettra à jour ce qu'il est nécessaire pour ce programme.
 
 ## ressources: JSON des appareils selon les versions
+Les JSON sont à ajouté dans le dossier `ressources`
 ### Récuperer les informations du PDF
 Profile Applicability : C'est le niveau de criticité (Level) indiqué dans le PDF. Ce sera le level dans le JSON.  
 Description : Le texte explicatif de la recommandation.  
@@ -70,3 +74,47 @@ Exemple : `{line-number} [ending-line-number]` indique que l'utilisateur peut sp
   "set_command": "line vty {line-number} [ending-line-number]\nlogin authentication {default | aaa_list_name}\nexit"
 }
 ```
+## Inventaire
+L'inventaire des appareils est géré avec Ansible, c'est pourquoi il se trouve dans le fichier `/etc/ansible/hosts`  
+exemple:  
+```
+[switchs]
+ip
+
+[switchs:vars]
+ansible_connection=ssh
+ansible_ssh_common_args='-o KexAlgorithms=+diffie-hellman-group14-sha1'
+ansible_user=username
+ansible_password=mot de passe ssh
+ansible_connection=network_cli
+ansible_network_os=ios de l'appareil
+ansible_port=port de connexion
+ansible_become=yes
+ansible_become_method=enable
+ansible_become_pass=mot de passe enable
+```
+## Lancement et options
+
+## Automatisation
+Dans le fichier `ressources/default_values/hosts.json`, les points à tester automatiquement avec le service `--daemon` doivent être présenté sous cette forme:
+```
+{
+  "ip": {
+    "device_type": "type",
+    "points": [
+      "1.2.1(exemple)"
+    ]
+  }
+}
+```
+Les points de l'appareil à tester automatiquement devront être présents dans le fichier des valeurs par défaut `ressources/default_values/ip.json`.  
+exemple:  
+```
+{
+  "1.2.1": {
+    "LOCAL_USERNAME": "ME"
+  }
+}
+```
+
+## Mail
