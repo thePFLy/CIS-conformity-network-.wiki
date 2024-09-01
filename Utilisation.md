@@ -134,6 +134,9 @@ exemple:
   }
 }
 ```
+Pour lancer les tâches en arrière plan, utiliser le service daemon de l'appareil.
+Exemple:  
+`/15 * * * root python3 /chemin du programme/main.py -d -ar`. Ceci lance l'automatisation toutes les 15 minutes
 
 ## Mail
 ### config.ini
