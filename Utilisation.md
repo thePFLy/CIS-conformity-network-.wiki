@@ -1,4 +1,7 @@
 # Setup de CIS conformity Network
+## Installation
+
+
 ## ressources: JSON des appareils selon les versions
 ### Récuperer les informations du PDF
 Profile Applicability : C'est le niveau de criticité (Level) indiqué dans le PDF. Ce sera le level dans le JSON.  
