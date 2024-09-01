@@ -96,19 +96,19 @@ ansible_become_pass=mot de passe enable
 ## Lancement et options
 lancer le programme avec en commande `--help` ou `-h` pour voir les options disponibles.  
 Les options sont:  
--d, --daemon :  
+`-d, --daemon` :  
 Description : Exécuter le service en arrière-plan.  
 Usage : Cette option permet de lancer le script en mode "daemon", c'est-à-dire qu'il sera exécuté en arrière-plan de manière continue. Ce mode est souvent utilisé avec des outils de gestion de tâches comme crontab pour automatiser l'exécution à intervalles réguliers. Le script continue de fonctionner en arrière-plan, surveillant ou exécutant des tâches spécifiques sans intervention manuelle.  
 
--n, --now :  
+`-n, --now` :  
 Description : Lancer le script immédiatement.  
 Usage : Utilisez cette option pour exécuter immédiatement les tâches définies par le script. Lorsque cette option est activée, le script s'exécute immédiatement sans attendre. De plus, si demandé, cette option permet d'ignorer les valeurs par défaut et d'utiliser les valeurs spécifiées ou calculées au moment de l'exécution.  
 
--sv, --set-value :  
+`-sv, --set-value` :  
 Description : Sauvegarder les valeurs par défaut.  
 Usage : Cette option est utilisée pour enregistrer ou sauvegarder les valeurs par défaut dans une configuration persistante. Cela peut être utile pour définir des configurations standard qui seront utilisées lors des exécutions futures du script, en évitant de devoir les redéfinir à chaque fois.  
 
--ar, --auto-resolve :  
+`-ar, --auto-resolve` :  
 Description : AutoResolve sans demande de confirmation.  
 Usage : Lorsque cette option est activée, le script résout automatiquement les problèmes ou applique les configurations nécessaires sans demander de confirmation à l'utilisateur. C'est pratique pour les exécutions automatisées où une intervention humaine n'est pas possible ou souhaitée, par exemple, dans un environnement de production où les configurations doivent être appliquées sans délai.  
 
@@ -136,3 +136,21 @@ exemple:
 ```
 
 ## Mail
+### config.ini
+Le fichier config.ini stocke les paramètres de configuration de l'email, tels que le serveur SMTP, le port, et l'email du destinataire. Voici un exemple de ce à quoi cela devrait ressembler :  
+```
+[EMAIL]
+smtp_server = adresse du serveur SMTP
+smtp_port = port smtp (465 de préférence)
+recipient_email = destinataire
+subject = 'sujet du mail'
+```
+
+### setup keyring
+Pour des raisons de sécurité, il est préférable de ne pas stocker les mots de passe directement dans le code ou dans un fichier de configuration en texte clair. Au lieu de cela, nous utilisons keyring, un module Python qui permet de stocker et de récupérer les identifiants de manière sécurisée dans le gestionnaire de mots de passe du système d'exploitation.
+
+1. Activer l'authentification a double facteur dans les mails et générer un mot de passe d'application
+Une fois la validation en deux étapes activée, vous ne pourrez plus utiliser votre mot de passe habituel pour accéder à votre compte depuis certaines applications, comme les scripts ou les services tiers. Vous devez donc générer un mot de passe d'application.  
+2. Copier ce mot de passe d'application et l'expéditeur du mail (vous) dans le fichier `ressources/setup_keyring.py`:  
+set_password('email_service', 'email_user', 'VOTRE MAIL')
+set_password('email_service', 'email_pass', 'MOT DE PASSE D'APPLICATION GÉNÉRÉ')
